@@ -43,10 +43,19 @@ agent to run commands or modify files.
 | Tree | Skill | Purpose |
 | --- | --- | --- |
 | `repository-management` | `git-commit` | Focused Git commits with personal message conventions |
+| `repository-management` | `repository-setup` | Initialize Git on `main`, add personal `AGENTS.md` rules, and optionally set up OpenSpec |
 
 The commit skill defaults to Conventional Commits and an 80-character line limit;
 the target repository's instructions take precedence. It supports drafting
 messages without committing and does not authorize pushing or rewriting history.
+
+Ask `repository-setup` to set up a repository, optionally **with openspec** for
+user-global OpenSpec skills, or **with embedded openspec** for project-local
+Codex, Pi, and OpenCode skills. It bundles the initial `AGENTS.md` template, so
+the source repository is not needed on another machine. OpenSpec is optional;
+when requested, its installed CLI must support `init --scope global|project`.
+Global setup can install or refresh user-level skills. Existing instructions
+and unrelated repository work are preserved; setup does not make a commit.
 
 ## Update and remove
 
@@ -74,8 +83,12 @@ Use your custom target instead if one was supplied during installation.
 ```text
 skills/
 └── repository-management/
-    └── git-commit/
-        └── SKILL.md
+    ├── git-commit/
+    │   └── SKILL.md
+    └── repository-setup/
+        ├── SKILL.md
+        └── assets/
+            └── AGENTS.md
 ```
 
 Add another tree directory for a new domain, or another skill directory for a
@@ -109,4 +122,6 @@ Repeat validation for each added or changed skill. The validator is development
 tooling, not an installation dependency. Format validation does not verify agent
 behavior: review realistic prompts covering staged and unstaged changes, unrelated
 work, and conflicting repository message conventions before changing the commit
-workflow. Native Windows and live cross-client discovery have not been tested.
+workflow. Review the [repository setup scenarios](tests/repository-setup.md) when
+changing that skill. Native Windows and live cross-client discovery have not
+been tested.
